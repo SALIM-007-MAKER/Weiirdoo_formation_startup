@@ -1,0 +1,8 @@
+# Deny PHP execution in upload directory
+php_flag engine off
+Options -ExecCGI
+
+<FilesMatch "\.(php|php\d|phtml|phar|cgi|pl|py|rb|sh)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
